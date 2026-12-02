@@ -218,8 +218,10 @@ pub const Print_Context_Options = struct {
 };
 
 pub fn print_context(source: []const u8, spans: []const Source_Span, writer: *std.Io.Writer, comptime max_source_line_width: usize, options: Print_Context_Options) !void {
-    defer if (options.reset_style) |style| {
-        style.apply(writer) catch {};
+    defer if (options.enable_styling) {
+        if (options.reset_style) |style| {
+            style.apply(writer) catch {};
+        }
     };
 
     var min_offset: usize = source.len;
